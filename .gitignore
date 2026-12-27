@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env*
+!.env.example
+*.log
+*.zip
+.DS_Store
+coverage/
+Peyda*.woff2
+Peyda*.ttf

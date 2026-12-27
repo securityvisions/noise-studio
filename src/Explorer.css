@@ -1,0 +1,980 @@
+.explorer {
+  --foot: calc(var(--player) + env(safe-area-inset-bottom));
+  position: fixed;
+  inset: var(--header) 0 0;
+  overflow: hidden;
+  isolation: isolate;
+  color: white;
+  user-select: none;
+  background: #030409;
+}
+:is(.space, .light-window) {
+  position: absolute;
+  inset: 32px 0 calc(var(--foot) + 6px);
+  touch-action: none;
+}
+.constellation {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.constellation > svg {
+  opacity: 0.86;
+  pointer-events: none;
+}
+.route path {
+  stroke-width: 0.95;
+}
+.route .sheen {
+  stroke-width: 1.35;
+}
+.route .halo {
+  stroke-width: 3.6;
+  opacity: 0.13;
+}
+.gem {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  line-height: 1.2;
+}
+.gem :is(img, video) {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  transition: transform 0.32s;
+  filter: drop-shadow(0 4px 16px #0004);
+}
+.gem:hover :is(img, video),
+.gem:focus-visible :is(img, video) {
+  transform: scale(1.14);
+}
+.gem video {
+  mix-blend-mode: screen;
+  filter: none;
+}
+.caption {
+  position: absolute;
+  top: 94%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  width: max-content;
+}
+.gem span,
+.gem small {
+  width: max-content;
+  max-width: min(15vw, 180px);
+  font-weight: 700;
+  font-size: clamp(14px, 1.23vw, 19px);
+  filter: drop-shadow(0 1px 3px #000b);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gem small {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: #d1daf8;
+  font-size: clamp(12px, 1vw, 15px);
+  font-weight: 400;
+}
+.core.disc .caption {
+  top: 88%;
+}
+.core span {
+  font-size: clamp(17px, 1.55vw, 24px);
+}
+.mapbar,
+.mode,
+.maptools {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 4;
+}
+.mapbar,
+.mode {
+  top: 6px;
+}
+.mapbar {
+  right: 2.6%;
+}
+.mode {
+  left: 2.6%;
+}
+.maptools {
+  bottom: max(36px, 7vh);
+  left: 2.6%;
+  right: 2.6%;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.maptools > *,
+.mapbar button {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #ffffff23;
+  background: #020308db;
+  border-radius: 30px;
+  backdrop-filter: blur(20px);
+  font-size: 15px;
+}
+.maptools div {
+  gap: 0;
+}
+.maptools div button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 44px;
+  border-radius: 30px;
+}
+.maptools button:hover,
+.mapbar button:hover {
+  background: #242738;
+}
+.maptools .scan {
+  padding: 0 20px;
+  font-weight: 700;
+  height: 46px;
+}
+.maptools .scan[aria-pressed='true'] {
+  color: #81e4ff;
+}
+.maptools svg {
+  width: 19px;
+}
+.mapbar button {
+  padding: 0 14px;
+  height: 36px;
+  max-width: 34vw;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.finder {
+  position: absolute;
+  right: 2.6%;
+  top: 48px;
+  z-index: 8;
+  width: min(385px, 95%);
+  padding: 12px;
+  max-height: calc(100% - var(--foot) - 60px);
+  display: flex;
+  flex-direction: column;
+  background: #10121af2;
+  border: 1px solid #ffffff26;
+  border-radius: 24px;
+  backdrop-filter: blur(26px);
+  box-shadow: 0 24px 90px #000a;
+}
+.finder label,
+.finder section button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px;
+  border-radius: 14px;
+}
+.finder input {
+  width: 100%;
+  outline: 0;
+}
+.finder svg {
+  width: 20px;
+  flex: none;
+}
+.finder section {
+  overflow: auto;
+}
+.finder section button:hover {
+  background: #ffffff0c;
+}
+.finder section img {
+  width: 38px;
+}
+.finder small {
+  color: #c9cee6;
+  margin-inline-start: auto;
+  text-align: start;
+  font-size: 12px;
+}
+.inspect {
+  position: absolute;
+  inset: -32px 0 -6px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  z-index: 2;
+}
+.inspect article {
+  position: relative;
+  width: min(92vw, 560px);
+  height: 100%;
+  display: grid;
+  place-items: center;
+  grid-template-rows: 1fr auto;
+  animation: arrive 0.3s ease-out;
+  min-height: 0;
+}
+.dismiss {
+  position: absolute;
+  right: 6%;
+  top: 12%;
+  z-index: 2;
+  background: #0c101a99;
+  border: 1px solid #ffffff35;
+  border-radius: 30px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+}
+.dismiss svg {
+  width: 18px;
+}
+.model {
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+  transition: transform 0.22s;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.model > * {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+}
+.inspect-panel {
+  width: min(100%, 385px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 16px;
+  margin: 0 0 12px;
+  border-radius: 24px;
+  border: 1px solid #ffffff21;
+  background: #0c0e1bc9;
+  backdrop-filter: blur(30px);
+  text-align: center;
+  z-index: 1;
+}
+.inspect-panel button {
+  min-width: 40px;
+  min-height: 40px;
+}
+.inspect-panel button:first-child {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #10101e;
+  background: white;
+}
+.inspect-panel button:nth-child(2) {
+  display: grid;
+  min-width: 0;
+}
+.inspect-panel strong,
+.inspect-panel span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.inspect-panel span {
+  font-size: 13px;
+  color: #c4cce7;
+}
+.inspect-panel strong svg {
+  vertical-align: middle;
+}
+.inspect-panel button[aria-pressed='true'] {
+  color: #ff82b0;
+}
+@keyframes arrive {
+  from {
+    transform: scale(0.87);
+    opacity: 0.15;
+  }
+}
+@media (max-width: 900px) {
+  :is(.space, .light-window) {
+    bottom: calc(var(--foot) + 55px);
+  }
+  .maptools {
+    bottom: calc(var(--foot) + 6px);
+  }
+  .maptools .scan,
+  .maptools div button {
+    height: 38px;
+    font-size: 14px;
+  }
+  .maptools div button {
+    width: 39px;
+  }
+  .maptools .scan {
+    padding: 0 14px;
+  }
+  .mapbar button {
+    font-size: 13px;
+    padding: 0 10px;
+  }
+  .gem span {
+    max-width: 26vw;
+    font-size: 13px;
+  }
+  .gem small {
+    font-size: 11px;
+  }
+  .core span {
+    font-size: 15px;
+  }
+  :is(.space, .light-window) {
+    top: 48px;
+  }
+  .inspect {
+    top: 0;
+  }
+  .dismiss {
+    top: 2%;
+  }
+}
+@media (max-height: 690px) {
+  .gem span {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .constellation,
+  .inspect article {
+    animation: none;
+  }
+  .constellation circle {
+    display: none;
+  }
+}
+.gem video,
+.model {
+  mix-blend-mode: normal;
+}
+.gem :is(img, video) {
+  filter: brightness(1.15);
+}
+
+.core.disc video {
+  width: 122%;
+  height: 122%;
+  top: -11%;
+  left: -11%;
+}
+.model {
+  position: relative;
+}
+.iran .row-info > * {
+  text-align: inherit;
+}
+.iran .row-info {
+  padding-inline-end: 6px;
+}
+.core:not(.disc) :is(video, img) {
+  width: 88%;
+  height: 88%;
+  left: 6%;
+  top: 2%;
+}
+.constellation > svg {
+  mask-image: radial-gradient(ellipse 7% 11% at 50% 47%, transparent 38%, black);
+}
+@media (max-width: 650px) {
+  .mapbar button {
+    max-width: 32vw;
+  }
+  .gem span {
+    max-width: 28vw;
+  }
+}
+@media (max-height: 560px) and (max-width: 900px) and (orientation: landscape) {
+  .maptools {
+    bottom: 10px;
+  }
+  .maptools .scan {
+    font-size: 0;
+    padding: 0 8px;
+    gap: 0;
+  }
+  .maptools div button {
+    width: 30px;
+    height: 32px;
+  }
+  :is(.space, .light-window) {
+    inset: 29px 0 calc(var(--foot) + 5px);
+  }
+  .mapbar,
+  .mode {
+    top: 0;
+    transform: scale(0.8);
+  }
+  .gem span {
+    font-size: 11px;
+  }
+}
+
+/* One pan/zoom surface. Only branch changes animate the local island frames. */
+.space {
+  overflow: hidden;
+  cursor: grab;
+  isolation: isolate;
+}
+.space:active {
+  cursor: grabbing;
+}
+.map-plane {
+  position: absolute;
+  pointer-events: none;
+}
+.constellation,
+.bridges {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+.constellation {
+  animation: none;
+  inset: auto;
+  transition:
+    width 0.63s cubic-bezier(0.22, 0.7, 0.2, 1),
+    height 0.63s cubic-bezier(0.22, 0.7, 0.2, 1),
+    left 0.63s cubic-bezier(0.22, 0.7, 0.2, 1),
+    top 0.63s cubic-bezier(0.22, 0.7, 0.2, 1),
+    opacity 0.45s;
+}
+.constellation.sprout {
+  animation: unfold 0.66s cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translate(var(--from-x), var(--from-y)) scale(0.08);
+  }
+  15% {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+.bridges {
+  inset: 0;
+  opacity: 0.82;
+}
+.bridges g:last-child {
+  animation: reveal 0.6s ease-out;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.constellation button {
+  pointer-events: auto;
+}
+.constellation .gem small {
+  gap: 3px;
+  color: #dfebff;
+}
+.constellation .gem small svg {
+  width: 11px;
+  height: 11px;
+  opacity: 0.95;
+}
+.constellation .gem span,
+.constellation .gem small {
+  overflow: visible;
+  max-width: none;
+}
+.constellation .gem span {
+  overflow: hidden;
+  max-width: min(14vw, 185px);
+  padding: 2px 4px;
+  mask-image: none;
+}
+.constellation .gem small {
+  margin-top: 1px;
+  font-weight: 500;
+  text-shadow: 0 1px 3px #01051b;
+}
+.gem small em {
+  font-style: normal;
+}
+.mini .gem .caption {
+  top: 100%;
+}
+.mini .gem small,
+.distant .gem small {
+  font-size: 10px;
+  gap: 1px;
+}
+.mini .gem small em,
+.distant .gem small em {
+  display: none;
+}
+.mini .gem small svg {
+  width: 9px;
+  height: 9px;
+}
+.constellation .gem {
+  touch-action: none;
+}
+.constellation.mini {
+  z-index: 1;
+}
+.constellation.mini .gem:not(.picked) {
+  opacity: 0.72;
+}
+.constellation.mini .gem:is(:hover, :focus-visible) {
+  opacity: 1;
+  z-index: 4;
+}
+.constellation.mini .gem span {
+  display: none;
+}
+.constellation.mini .gem:is(:hover, :focus-visible) span,
+.constellation.mini.enlarged .gem span {
+  display: block;
+  font-size: 13px;
+  background: #040819d9;
+  padding: 3px 7px;
+  border-radius: 10px;
+}
+.mini .picked:before {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  border: 1px solid #c2e6ff9c;
+  border-radius: 50%;
+  box-shadow:
+    0 0 16px #6cc8ff77,
+    inset 0 0 10px #77ccff42;
+}
+.island-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  position: absolute;
+  left: 50%;
+  top: 96%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 95%;
+  font-size: 14px;
+  color: #d6e7ff;
+  border-radius: 16px;
+  padding: 4px 11px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.island-back:hover {
+  background: #ffffff13;
+}
+.vertical .island-back {
+  display: none;
+}
+.mode button,
+.breadcrumbs {
+  border-radius: 22px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #070911d9;
+  border: 1px solid #ffffff21;
+  backdrop-filter: blur(18px);
+  height: 36px;
+  gap: 6px;
+  padding: 0 13px;
+}
+.mode button.up {
+  width: 36px;
+  padding: 0;
+}
+.mode button:hover,
+.mapbar button:hover {
+  background: #1a2032;
+}
+.mode button[aria-pressed='true'] {
+  background: #f5f6ff;
+  color: #101326;
+}
+.breadcrumbs {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  max-width: 56%;
+  gap: 4px;
+  padding: 0 10px;
+}
+.breadcrumbs button {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 148px;
+  color: #c2cde7;
+  height: 100%;
+  padding: 0 4px;
+}
+.breadcrumbs button:first-child,
+.breadcrumbs svg {
+  flex: none;
+}
+.breadcrumbs svg {
+  opacity: 0.52;
+}
+.breadcrumbs button:hover,
+.breadcrumbs button[aria-current] {
+  color: white;
+}
+.breadcrumbs button[aria-current] {
+  font-weight: 700;
+}
+.inspect {
+  inset: 0;
+  cursor: default;
+}
+.inspect-panel {
+  margin-bottom: 7px;
+}
+.inspect article {
+  height: 100%;
+  overflow: hidden;
+}
+.explorer:has(.inspect) .map-plane {
+  pointer-events: none;
+}
+@media (max-width: 950px) {
+  .breadcrumbs {
+    max-width: 45%;
+    left: 52%;
+  }
+  .mode button {
+    padding: 0 10px;
+  }
+}
+@media (max-width: 760px) {
+  .constellation .gem span {
+    max-width: 27vw;
+  }
+  .branched .mapbar span {
+    display: none;
+  }
+  .branched .mapbar button {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+  .mode {
+    gap: 4px;
+  }
+  .mode button:not(.up) {
+    padding: 0 8px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .breadcrumbs {
+    left: auto;
+    right: calc(2.6% + 40px);
+    transform: none;
+    max-width: calc(94.8% - 190px);
+    font-size: 13px;
+    padding: 0 6px;
+    gap: 0;
+  }
+  .breadcrumbs button {
+    padding: 0 2px;
+  }
+  .breadcrumbs button:not(:first-child):not(:last-child),
+  .breadcrumbs svg:not(:last-of-type) {
+    display: none;
+  }
+}
+@media (max-width: 390px) {
+  .mode button span {
+    display: none;
+  }
+  .mode button:not(.up) {
+    width: 36px;
+    padding: 0;
+  }
+  .breadcrumbs {
+    max-width: calc(94.8% - 126px);
+  }
+}
+@media (max-height: 720px) {
+  .constellation .gem small {
+    display: flex;
+    font-size: 10px;
+    margin-top: 0;
+  }
+  .constellation .gem span {
+    padding-block: 0;
+  }
+}
+@media (max-height: 620px) {
+  .constellation .gem span {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .constellation,
+  .constellation.sprout,
+  .bridges g:last-child {
+    transition: none;
+    animation: none;
+  }
+  .route .sheen {
+    display: none;
+  }
+}
+@media (max-width: 390px) {
+  .mode button:not(.up) {
+    width: auto;
+    padding: 0 9px;
+  }
+  .mode button span {
+    display: block;
+  }
+  .breadcrumbs {
+    max-width: calc(94.8% - 158px);
+  }
+}
+@media (max-width: 760px) {
+  .constellation.active.sprout .gem span {
+    font-size: 12px;
+    max-width: 30vw;
+  }
+  .constellation.active.sprout .core span {
+    font-size: 14px;
+  }
+  .constellation.active.sprout .core:not(.disc) .caption {
+    top: 90%;
+  }
+  .constellation.active.sprout .gem:not(.core):hover span,
+  .constellation.active.sprout .gem:focus-visible span {
+    max-width: min(55vw, var(--edge-width));
+    z-index: 5;
+    background: #0a1020;
+    border-radius: 8px;
+  }
+}
+.distant .active .gem span {
+  font-size: 12px;
+  max-width: min(11vw, 140px);
+}
+@media (max-width: 760px) {
+  .distant .active .gem span {
+    max-width: 18vw;
+    font-size: 11px;
+  }
+  .distant .active .gem:not(.core):not(:hover):not(:focus-visible) span {
+    display: none;
+  }
+}
+.distant .mini .gem:not(.picked) {
+  opacity: 0.66;
+}
+.distant .mini .gem:not(.picked):hover {
+  opacity: 1;
+}
+
+/* Fade at the screen edges, never at an island's bounding rectangle. */
+.map-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    transparent,
+    #0006 6%,
+    #000d 13%,
+    black 20%,
+    black calc(100% - var(--foot) - 72px),
+    #000d calc(100% - var(--foot) - 14px),
+    #0004 calc(100% - var(--foot) + 53px),
+    transparent calc(100% - var(--foot) + 90px)
+  );
+}
+.light-plane {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+.light-source {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  transition:
+    left 0.63s cubic-bezier(0.22, 0.7, 0.2, 1),
+    top 0.63s cubic-bezier(0.22, 0.7, 0.2, 1),
+    width 0.63s cubic-bezier(0.22, 0.7, 0.2, 1),
+    height 0.63s cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+.light-radius {
+  position: absolute;
+  inset: 0;
+}
+.light-source canvas {
+  transition:
+    filter 0.75s ease,
+    rotate 0.9s ease;
+  position: absolute;
+  width: 178%;
+  height: 210%;
+  left: -39%;
+  top: -55%;
+  animation: breathe 13s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  from {
+    transform: rotate(-2deg) scale(0.98, 1.02);
+  }
+  to {
+    transform: rotate(3deg) scale(1.045, 0.97);
+  }
+}
+.map-light.inspecting .light-plane {
+  transform: none !important;
+}
+.map-light.inspecting .light-source {
+  left: 50% !important;
+  top: 43% !important;
+  width: 85% !important;
+  height: 92% !important;
+  opacity: 0.76;
+}
+.map-plane[inert] {
+  opacity: 0.06;
+  filter: blur(10px);
+}
+.space:has(.map-plane[data-zoomed='true']):not(:has(.inspect)) {
+  mask-image: linear-gradient(transparent, black 12px, black calc(100% - 12px), transparent);
+}
+.map-plane {
+  transition: opacity 0.25s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .light-source,
+  .light-source canvas,
+  .map-plane {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Use the space between neighbouring nodes instead of clipping long
+   Persian names to a single line or cutting them at the map boundary. */
+.constellation.active .gem:not(.core)[aria-expanded='false'] span {
+  max-width: min(190px, calc(var(--island-width) * 0.24), var(--edge-width));
+}
+.constellation.active .gem:not([aria-expanded]) span {
+  max-width: min(220px, calc(var(--island-width) * 0.28), var(--edge-width));
+  white-space: normal;
+  text-wrap: balance;
+  line-height: 1.22;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.constellation.active .gem:is(:hover, :focus-visible) span {
+  max-width: min(240px, calc(var(--island-width) * 0.36), var(--edge-width));
+  white-space: normal;
+  -webkit-line-clamp: unset;
+}
+.constellation.active .gem:is(:hover, :focus-visible) {
+  z-index: 3;
+}
+@media (max-width: 760px) {
+  .constellation.active .gem:not([aria-expanded]) span {
+    padding: 0 1px;
+    max-width: min(32vw, var(--edge-width));
+  }
+  .constellation.active .gem:not(.core)[aria-expanded='false'] span {
+    max-width: min(30vw, var(--edge-width));
+  }
+  .distant .active .gem:not(.core):not(:hover):not(:focus-visible) span {
+    display: none;
+  }
+}
+.constellation.mini:not(.enlarged) .gem {
+  min-width: 0;
+  min-height: 0;
+}
+.constellation.mini .island-back {
+  top: max(96%, calc(82% + 22px));
+  font-size: 12px;
+}
+.constellation.mini .gem.picked:before {
+  inset: -8%;
+}
+@media (max-width: 760px) {
+  .branched .constellation.active .gem:not(.core)[aria-expanded='false'] span {
+    font-size: 11px;
+    padding-inline: 0;
+  }
+  .branched .constellation.active .gem:not(.core)[aria-expanded='false']:hover span {
+    white-space: normal;
+  }
+  .mini .gem:not(.picked) {
+    opacity: 0.92;
+  }
+}
+
+/* Keep small overviews legible without obscuring adjacent nodes. */
+.mini.tiny .gem small {
+  font-size: 9px;
+  line-height: 1;
+  margin-top: 0;
+  text-shadow:
+    0 0 2px #000,
+    0 1px 2px #000;
+}
+.mini.tiny .gem small svg {
+  display: none;
+}
+.mini.tiny .gem .caption {
+  top: 92%;
+}
+.mini.tiny .gem:not(:hover):not(:focus-visible) .caption {
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .constellation.active.sprout .gem:not([aria-expanded]) span {
+    max-width: min(32vw, var(--edge-width));
+    white-space: normal;
+    padding-inline: 1px;
+  }
+  .constellation.active.sprout .gem:not(.core)[aria-expanded] span {
+    max-width: min(30vw, var(--edge-width));
+  }
+}

@@ -1,0 +1,489 @@
+.welcome {
+  --ink: #030406;
+  --side: max(6.2vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--ink);
+  color: #fff;
+  font-family: NoisePersian, Tahoma, sans-serif;
+  text-align: center;
+}
+
+.welcome,
+.welcome * {
+  box-sizing: border-box;
+}
+.welcome button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.welcome button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+.welcome[lang='en'] {
+  word-spacing: 0.056em;
+}
+.welcome[lang='en'] h1 {
+  letter-spacing: -0.01em;
+}
+
+/* The disc's centre sits 37.18% down the 6:13 master. Crop sky and
+   negative space, never stretch the disc on shorter phone screens. */
+.art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+  background: radial-gradient(ellipse 80% 52% at 35% 25%, #276cf1, #10124a 65%, transparent);
+}
+.art video,
+.art img {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 37.18%;
+  width: 100%;
+  width: max(100%, 46.16dvh);
+  max-width: none;
+  transform: translate(-50%, -37.18%);
+  aspect-ratio: 6 / 13;
+}
+.art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 55%, var(--ink) 79%);
+}
+.head {
+  position: absolute;
+  top: max(calc(9% - 22px), env(safe-area-inset-top));
+  width: min(calc(100% - 2 * var(--side)), 500px);
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.brand {
+  display: flex;
+  height: 44px;
+  align-items: center;
+  gap: 0.05em;
+  line-height: 1;
+  font-size: clamp(26px, min(8.52vw, 4.15dvh), 40px);
+  font-weight: 700;
+  letter-spacing: -0.022em;
+}
+.brand img {
+  width: 2.44em;
+  height: auto;
+  filter: invert(1);
+}
+.brand span {
+  position: relative;
+  top: 0.09em;
+}
+.head button {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 15px;
+  text-shadow: 0 1px 6px #09164980;
+}
+.head button:hover {
+  background: #ffffff20;
+}
+.pause {
+  left: 0;
+}
+.language {
+  right: 0;
+}
+
+.content {
+  margin-top: auto;
+  width: min(calc(100% - 2 * var(--side)), 490px);
+  padding: 60vh 0 3.35vh;
+  padding-block: 60dvh max(3.35dvh, env(safe-area-inset-bottom));
+}
+.content h1 {
+  margin: 0;
+  color: white;
+  font-size: clamp(32px, min(11.02vw, 5.1dvh), 58px);
+  line-height: 1.35;
+  font-weight: 700;
+}
+.content p {
+  margin: clamp(6px, 0.76dvh, 14px) 0 clamp(20px, 4.85dvh, 52px);
+  line-height: 1.35;
+  font-size: clamp(16px, min(4.72vw, 2.22dvh), 22px);
+  color: #c4c4d2;
+}
+.content .enter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.62em;
+  width: 100%;
+  min-height: clamp(52px, 6.92dvh, 68px);
+  padding: 0.45em 16px;
+  border-radius: clamp(20px, 2.74dvh, 27px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  font-weight: 700;
+  font-size: clamp(18px, 2.35dvh, 22px);
+  line-height: 1.25;
+  color: #0b0b0f;
+  background-color: white;
+}
+.enter span {
+  position: relative;
+  top: 0.06em;
+}
+.enter svg {
+  width: 1.14em;
+  height: 1.14em;
+}
+.welcome[dir='rtl'] .enter svg {
+  transform: scaleX(-1);
+}
+.content .enter:hover {
+  box-shadow: 0 0 26px #82ceff40;
+}
+.content .invite {
+  min-height: 44px;
+  font-size: clamp(16px, 2dvh, 19px);
+  margin-top: clamp(8px, 2.1dvh, 25px);
+  color: #d4d4df;
+}
+.content .invite:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Two equal bands of the spectrum slide by one repeat in 4s. */
+.enter::before,
+.enter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.enter::before {
+  width: 256.41%;
+  left: -128.205%;
+  right: auto;
+  background: linear-gradient(
+      90deg,
+      #24fac7,
+      #1fc7ff 20%,
+      #4073ff 38%,
+      #b36eff 55%,
+      #ffa1d9 70%,
+      #57cfff 86%,
+      #24fac7
+    )
+    0 0 / 50% 100% repeat-x;
+  animation: spectrum 4s linear infinite paused;
+}
+.enter::after {
+  background:
+    radial-gradient(ellipse 24% 42% at 50% 50%, #fff, transparent),
+    radial-gradient(ellipse 27% 43% at 50% 50%, #ffffffcb, transparent),
+    linear-gradient(#ffffffce, #fff 23%, #ffffffe6 40%, #ffffff80 73%, #ffffff26);
+  background-size:
+    200% 180%,
+    200% 180%,
+    100% 100%;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 1px #ffffff9c;
+  border-radius: inherit;
+  animation: swell 4s ease-in-out infinite paused;
+}
+.welcome[data-playing='true'] .enter::before,
+.welcome[data-playing='true'] .enter::after {
+  animation-play-state: running;
+}
+@keyframes spectrum {
+  to {
+    transform: translateX(50%);
+  }
+}
+@keyframes swell {
+  0%,
+  100% {
+    background-position:
+      78% 40%,
+      12% 60%,
+      0 0;
+  }
+  25% {
+    background-position:
+      45% 38%,
+      90% 70%,
+      0 0;
+  }
+  50% {
+    background-position:
+      15% 55%,
+      65% 35%,
+      0 0;
+  }
+  75% {
+    background-position:
+      50% 78%,
+      35% 50%,
+      0 0;
+  }
+}
+
+@media (max-height: 680px) {
+  .content {
+    padding-block: 58dvh max(10px, env(safe-area-inset-bottom));
+  }
+  .content p {
+    margin: 6px 0 16px;
+  }
+  .content .invite {
+    margin-top: 5px;
+  }
+}
+
+/* Let the blue fall off towards the sides of wider tablets. */
+@media (min-aspect-ratio: 3/5) {
+  .art video,
+  .art img {
+    width: 60dvh;
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  .art::after {
+    background: linear-gradient(transparent 54%, var(--ink) 71%);
+  }
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .welcome {
+    --side: max(4vw, env(safe-area-inset-left), env(safe-area-inset-right));
+    --axis: 28%;
+    display: grid;
+    grid-template-columns: 44% 56%;
+    grid-template-rows: minmax(min-content, 1fr);
+    align-items: center;
+  }
+  .welcome[dir='ltr'] {
+    --axis: 72%;
+  }
+  .head {
+    width: calc(100% - 2 * var(--side));
+    left: var(--side);
+    top: max(4dvh, env(safe-area-inset-top));
+  }
+  .brand {
+    font-size: clamp(25px, 3.1vw, 38px);
+  }
+  .art {
+    background: radial-gradient(ellipse 40% 58% at var(--axis) 42%, #2277d9 0%, #111952 51%, transparent 92%);
+  }
+  .art video,
+  .art img {
+    width: min(56vw, 100dvh);
+    top: 52%;
+    left: var(--axis);
+    mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent);
+  }
+  .art::after {
+    background: linear-gradient(#030406db, transparent 29%, transparent 74%, #030406d9);
+  }
+  .content {
+    grid-column: 1;
+    grid-row: 1;
+    width: min(85%, 465px);
+    margin: 0;
+    justify-self: center;
+    padding: max(98px, 13dvh) 0 max(32px, 5dvh, env(safe-area-inset-bottom));
+  }
+  .content h1 {
+    font-size: clamp(30px, 4.65vw, 60px);
+  }
+  .content p {
+    font-size: clamp(17px, 1.85vw, 22px);
+    margin: 1.5dvh 0 5dvh;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-height: 540px) {
+  .head {
+    top: max(6px, env(safe-area-inset-top));
+  }
+  .content {
+    padding-block: 56px max(4px, env(safe-area-inset-bottom));
+  }
+  .content p {
+    margin: 5px 0 16px;
+    font-size: 16px;
+  }
+  .content h1 {
+    font-size: clamp(25px, 4.6vw, 38px);
+  }
+  .welcome[lang='en'] h1 {
+    font-size: clamp(23px, 4.4vw, 37px);
+  }
+  .content .enter {
+    min-height: 46px;
+  }
+}
+
+.welcome[data-design] {
+  --axis: 50%;
+  --level: 36%;
+  --size: min(58dvh, 47vw);
+  display: flex;
+  background: #020308;
+}
+[data-design] .head {
+  top: 4dvh;
+  width: 92%;
+  left: 4%;
+}
+[data-design] .brand {
+  font-size: clamp(26px, 3.6vh, 40px);
+}
+[data-design] .art {
+  background:
+    radial-gradient(
+      ellipse 21% 27% at calc(var(--axis) - 10%) calc(var(--level) + 4%),
+      #4ce6ff 0%,
+      #238dffb0 35%,
+      transparent 99%
+    ),
+    radial-gradient(
+      ellipse 25% 30% at calc(var(--axis) + 13%) var(--level),
+      #8363ff,
+      #3e39ef77 52%,
+      transparent
+    ),
+    radial-gradient(
+      ellipse 56% 42% at var(--axis) var(--level),
+      #037dff,
+      #1034bd 38%,
+      #071543 65%,
+      transparent
+    );
+}
+[data-design] .art::after {
+  display: none;
+}
+[data-design] .art :is(video, img) {
+  left: var(--axis);
+  top: var(--level);
+  width: var(--size);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+  mask-image: none;
+  filter: contrast(1.14);
+}
+.orbits {
+  position: absolute;
+  left: var(--axis);
+  top: var(--level);
+  width: var(--size);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+.orbits i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid #cedaff60;
+  width: 186%;
+  height: 43%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-9deg);
+  mask-image: linear-gradient(90deg, #000, transparent 29%, transparent 71%, #000);
+}
+.orbits i:nth-child(2) {
+  width: 243%;
+  height: 55%;
+  opacity: 0.6;
+}
+.orbits i:nth-child(3) {
+  width: 310%;
+  height: 67%;
+  opacity: 0.34;
+}
+.orbits i:before,
+.orbits i:after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 9px 2px #9ceaff;
+  left: 7%;
+  top: 23%;
+}
+.orbits i:after {
+  left: auto;
+  right: 7%;
+  top: 75%;
+}
+[data-design] .content {
+  width: auto;
+  margin: 0;
+  padding: 59dvh 0 0;
+}
+[data-design] .content h1 {
+  font-size: clamp(39px, 6.7dvh, 84px);
+  line-height: 1.24;
+  letter-spacing: -0.03em;
+}
+[data-design] .content p {
+  margin: 1.4dvh 0 3.6dvh;
+  font-size: clamp(17px, 2.5dvh, 26px);
+}
+[data-design] .content br {
+  display: none;
+}
+[data-design] .enter {
+  width: clamp(285px, 38dvh, 420px);
+  margin: auto;
+  border-radius: 99px;
+}
+[data-design] .invite {
+  margin-top: 1.1dvh;
+}
+
+[data-design] .art img {
+  mix-blend-mode: normal;
+  filter: none;
+}
+[data-design] .art {
+  background-color: #020308;
+}
+[data-design] h1 {
+  word-spacing: 0.05em;
+}

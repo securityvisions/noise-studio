@@ -1,0 +1,13 @@
+services:
+  noise:
+    build: .
+    ports:
+      - "127.0.0.1:${PORT:-4173}:4173"
+    environment:
+      NOISE_ORIGIN: ${NOISE_ORIGIN:-https://noise.dwworldwide.space}
+      ENABLE_INVITES: ${ENABLE_INVITES:-false}
+      NATIVE_CATALOG: ${NATIVE_CATALOG:-false}
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
