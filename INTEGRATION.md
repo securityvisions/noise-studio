@@ -37,6 +37,6 @@ The default adapter reads `/genres/{id}`, `/artists/{key}`, and `/search?q={term
 
 ## Fonts and media
 
-The web app includes Vazirmatn and Geist. To use licensed Peyda files, place `Peyda-Regular.woff2` and `Peyda-Bold.woff2` in `public/noise/fonts/` before building. Git ignores both files.
+The web app includes Peyda and Geist in `public/`.
 
 Visual assets live in `public/`. Music previews stream from their providers. Confirm permissions for branding, artwork, catalog access, and playback before deploying under another domain.
